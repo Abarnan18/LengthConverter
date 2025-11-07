@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="length.css">
+    <title>Length_Converter</title>
+</head>
+<body>
+    <div id="wrapper">
+        <div>
+            <button type="submit" id="ic" onclick = interchange()>⇄</button>
+        </div>
+        <hr>
+        <h2>cm to inches</h2>
+        <div class="inputdiv">
+            <input type="number" id="input" placeholder="length in cm" >
+        </div>
+        <div>
+            <button type="submit" id="b1" onclick="convert()">Convert</button>
+        </div>
+        <div>
+            <button disabled="disabled" id="results"></button>
+        </div>
+    </div>
+    <div id="wrapper2">
+        <div>
+            <button type="submit" id="ic2" onclick = interchange()>⇄</button>
+        </div>
+        <hr>
+        <h2>inches to cm</h2>
+        <div>
+            <input type="number" name="" id="input2" placeholder="length in inches">
+        </div>
+        <div>
+            <button type="submit" id="b2" onclick="converter()">Convert</button>
+        </div>
+        <div>
+            <button id="result" type="disabled"></button>
+        </div>
+
+
+    </div>
+
+    <script>
+        function convert(){
+        let cmval = document.getElementById("input").value
+        let inchval = cmval/2.54
+        let results = document.getElementById("results")
+        results.innerHTML = inchval.toFixed(2) + " Inches"
+        }
+
+        function converter(){
+            let inchval = document.getElementById("input2").value
+            let cmval = inchval * 2.54
+            let result = document.getElementById("result")
+            result.innerHTML = cmval.toFixed(2) + "cm"
+        }
+        function interchange(){
+            let wrap = document.getElementById("wrapper")
+            let wrap2 = document.getElementById("wrapper2")
+            if(wrap.style.display === "none"){
+                wrap.style.display = "block"
+                wrap2.style.display = "none"
+            }else{
+                wrap.style.display = "none"
+                wrap2.style.display = "block"
+            }
+        }
+        
+    </script>
+</body>
+</html>
